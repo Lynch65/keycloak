@@ -78,6 +78,7 @@ import com.fasterxml.jackson.jakarta.rs.yaml.JacksonYAMLProvider;
 import com.fasterxml.jackson.jakarta.rs.yaml.YAMLMediaTypes;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.keycloak.models.workflow.ResourceOperationType.USER_ADDED;
@@ -111,6 +112,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
     @InjectAdminClient(ref = "managed", realmRef = "managedRealm")
     Keycloak adminClient;
 
+    @Disabled("moved to management/WorkflowManagementTest")
     @Test
     public void testCreate() {
         WorkflowRepresentation expectedWorkflow = WorkflowRepresentation.withName("myworkflow")
@@ -139,6 +141,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         assertThat(actualWorkflows.get(0).getState(), is(nullValue()));
     }
 
+    @Disabled("moved to management/WorkflowManagementTest")
     @Test
     public void testCreateWithNoConditions() {
         WorkflowRepresentation expectedWorkflow = WorkflowRepresentation.withName("myworkflow")
@@ -158,6 +161,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         }
     }
 
+    @Disabled("moved to management/WorkflowManagementTest")
     @Test
     public void testCreateWithNoWorkflowSetDefaultWorkflow() {
         WorkflowRepresentation expectedWorkflow = WorkflowRepresentation.withName("default-workflow")
@@ -179,6 +183,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         assertEquals(1, managedRealm.admin().workflows().list().size());
     }
 
+    @Disabled("moved to management/WorkflowManagementTest")
     @Test
     public void testDelete() {
         WorkflowsResource workflows = managedRealm.admin().workflows();
@@ -227,6 +232,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         });
     }
 
+    @Disabled("moved to management/WorkflowManagementTest")
     @Test
     public void testUpdateWorkflowWithNoScheduledSteps() {
         WorkflowRepresentation workflowRep = WorkflowRepresentation.withName("test-workflow")
@@ -279,6 +285,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         assertThat(workflow.getSteps().get(1).getUses(), is(DeleteUserStepProviderFactory.ID));
     }
 
+    @Disabled("moved to integration/WorkflowStepIntegrationTest")
     @Test
     public void testUpdateWorkflowWithScheduledSteps() {
         WorkflowRepresentation expectedWorkflows = WorkflowRepresentation.withName("test-workflow")
@@ -344,6 +351,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         }
     }
 
+    @Disabled("moved to integration/WorkflowStepIntegrationTest")
     @Test
     public void testUpdateWorkflowConditionsCancelsExecutionForAffectedResources() {
         WorkflowRepresentation expectedWorkflows = WorkflowRepresentation.withName("test-workflow")
@@ -382,6 +390,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
 
     }
 
+    @Disabled("moved to management/WorkflowManagementTest")
     @Test
     public void testSearch() {
         // create a few workflows with different names
@@ -471,6 +480,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         }
     }
 
+    @Disabled("moved to integration/WorkflowStepIntegrationTest")
     @Test
     public void testWorkflowDoesNotFallThroughStepsInSingleRun() {
         managedRealm.admin().workflows().create(WorkflowRepresentation.withName("myworkflow")
@@ -538,6 +548,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         mailServer.runCleanup();
     }
 
+    @Disabled("moved to integration/WorkflowStepIntegrationTest")
     @Test
     public void testAssignWorkflowToExistingResources() {
         // create some realm users
@@ -671,6 +682,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         });
     }
 
+    @Disabled("moved to integration/WorkflowStepIntegrationTest")
     @Test
     public void testDisableWorkflow() {
         // create a test workflow
@@ -770,6 +782,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         mailServer.runCleanup();
     }
 
+    @Disabled("moved to integration/WorkflowStepIntegrationTest")
     @Test
     public void testRecurringWorkflow() {
         managedRealm.admin().workflows().create(WorkflowRepresentation.withName("myworkflow")
@@ -852,6 +865,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         }
     }
 
+    @Disabled("moved to integration/EmailNotificationIntegrationTest")
     @Test
     public void testNotifyUserStepSendsEmailWithDefaultDisableMessage() {
         // Create workflow: disable at 10 days, notify 3 days before (at day 7)
@@ -880,6 +894,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         mailServer.runCleanup();
     }
 
+    @Disabled("moved to integration/EmailNotificationIntegrationTest")
     @Test
     public void testNotifyUserStepSendsEmailWithDefaultDeleteMessage() {
         // Create workflow: delete at 30 days, notify 15 days before (at day 15)
@@ -908,6 +923,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         mailServer.runCleanup();
     }
 
+    @Disabled("moved to integration/EmailNotificationIntegrationTest")
     @Test
     public void testNotifyUserStepWithCustomMessageOverride() {
         // Create workflow: disable at 7 days, notify 2 days before (at day 5) with custom message
@@ -938,6 +954,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         mailServer.runCleanup();
     }
 
+    @Disabled("moved to integration/EmailNotificationIntegrationTest")
     @Test
     public void testNotifyUserStepSkipsUsersWithoutEmailButLogsWarning() {
         managedRealm.admin().workflows().create(WorkflowRepresentation.withName("myworkflow")
@@ -968,6 +985,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         assertNull(testUserMessage, "No email should be sent to user without email address");
     }
 
+    @Disabled("moved to integration/EmailNotificationIntegrationTest")
     @Test
     public void testCompleteUserLifecycleWithMultipleNotifications() {
         // Create workflow: just disable at 30 days with one notification before

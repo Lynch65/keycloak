@@ -47,9 +47,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.keycloak.models.workflow.ResourceOperationType.USER_ADDED;
 import static org.keycloak.models.workflow.ResourceOperationType.USER_LOGGED_IN;
-import static org.keycloak.tests.admin.model.workflow.WorkflowManagementTest.findEmailByRecipient;
-import static org.keycloak.tests.admin.model.workflow.WorkflowManagementTest.findEmailsByRecipient;
-import static org.keycloak.tests.admin.model.workflow.WorkflowManagementTest.verifyEmailContent;
+import static org.keycloak.tests.admin.model.workflow.WorkflowTestUtils.findEmailByRecipient;
+import static org.keycloak.tests.admin.model.workflow.WorkflowTestUtils.findEmailsByRecipient;
+import static org.keycloak.tests.admin.model.workflow.WorkflowTestUtils.verifyEmailContent;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
